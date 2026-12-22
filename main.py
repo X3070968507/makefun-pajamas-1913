@@ -9,7 +9,8 @@ from pathlib import Path
 
 EXCUSE = (
     "I can't change yet: my pajamas are in witness protection after "
-    "seeing me before coffee, and one zipper would blow their cover."
+    "seeing me before coffee, so they're staying on until bedtime—"
+    "one zipper would blow their cover."
 )
 
 
@@ -32,9 +33,11 @@ def output_path() -> Path:
 
 
 def main() -> None:
+    excuse = validate(EXCUSE)
     path = output_path()
-    path.write_text(EXCUSE + "\n", encoding="utf-8")
-    print(EXCUSE)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(excuse + "\n", encoding="utf-8")
+    print(excuse)
 
 
 if __name__ == "__main__":
